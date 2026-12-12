@@ -20,6 +20,7 @@
       return;
     }
 
+    audio.muted = false;
     await playMusic({ announce: false });
   }
 
@@ -54,7 +55,18 @@
     }
 
     try {
+      if (options.autoplayMuted) {
+        audio.muted = true;
+      } else {
+        audio.muted = false;
+      }
+
       await audio.play();
+
+      if (options.autoplayMuted) {
+        audio.muted = false;
+      }
+
       removeUnlockListener();
       updateMusicButton(true);
       localStorage.setItem('funframe_music_enabled', 'true');
@@ -116,7 +128,7 @@
     if (musicPref === 'false') {
       updateMusicButton(false);
     } else {
-      playMusic({ announce: false });
+      playMusic({ announce: false, autoplayMuted: true });
     }
   }
 
