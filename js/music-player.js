@@ -6,6 +6,28 @@
   const FF = (global.FunFrame = global.FunFrame || {});
   const audio = document.getElementById('background-music');
   let initialized = false;
+  const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
+
+  function removeUnlockListener() {
+    unlockEvents.forEach((eventName) => {
+      document.removeEventListener(eventName, unlockMusic);
+    });
+  }
+
+  async function unlockMusic() {
+    if (localStorage.getItem('funframe_music_enabled') === 'false') {
+      removeUnlockListener();
+      return;
+    }
+
+    await playMusic({ announce: false });
+  }
+
+  function addUnlockListener() {
+    unlockEvents.forEach((eventName) => {
+      document.addEventListener(eventName, unlockMusic, { once: true });
+    });
+  }
 
   function toast(message) {
     if (FF.app && FF.app.toast) FF.app.toast(message);
@@ -33,12 +55,14 @@
 
     try {
       await audio.play();
+      removeUnlockListener();
       updateMusicButton(true);
       localStorage.setItem('funframe_music_enabled', 'true');
       if (options.announce !== false) toast('🎵 Music ON');
     } catch (err) {
       updateMusicButton(false);
       console.error('Unable to play background music:', err);
+      if (err.name === 'NotAllowedError') addUnlockListener();
       if (options.announce !== false) {
         toast(err.name === 'NotAllowedError'
           ? 'Tap Music again to start playback'
@@ -50,6 +74,7 @@
   function pauseMusic(options = {}) {
     if (!audio) return;
     audio.pause();
+    removeUnlockListener();
     updateMusicButton(false);
     localStorage.setItem('funframe_music_enabled', 'false');
     if (options.announce !== false) toast('🔇 Music OFF');
@@ -88,8 +113,11 @@
     });
 
     const musicPref = localStorage.getItem('funframe_music_enabled');
-    updateMusicButton(false);
-    if (musicPref === 'true') playMusic({ announce: false });
+    if (musicPref === 'false') {
+      updateMusicButton(false);
+    } else {
+      playMusic({ announce: false });
+    }
   }
 
   FF.music = {
