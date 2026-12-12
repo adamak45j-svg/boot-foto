@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>FUNFRAME STUDIO – Your Moment, Your Frame!</title>
+  <meta name="description" content="FUNFRAME STUDIO is a modern interactive digital photobooth with 90+ creative photo frames, live camera countdown, filters, stickers, and instant HD PNG/JPG downloads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-logo">FUNFRAME STUDIO</div>
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading Experience...</div>
+  </div>
+
+  <!-- Animated Particles Background -->
+  <div class="particles" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Decorative Background Blobs -->
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-blue"></span>
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-yellow"></span>
+  </div>
+
+  <!-- Screen Flash Overlay (for photobooth capture) -->
+  <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
+
+  <!-- Background Music Player -->
+  <audio id="background-music" preload="metadata" loop>
+    <source src="music/Foto-kita-blur.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <button class="brand-logo" data-nav="home" aria-label="FUNFRAME STUDIO Home">
+        <span class="logo-icon" id="brand-logo-svg"></span>
+        <span class="logo-text-wrap">
+          <span class="logo-title">FUNFRAME <span class="logo-accent">STUDIO</span></span>
+          <span class="logo-tagline" data-i18n="tagline">Your Moment, Your Frame!</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-link active" data-nav="home" data-i18n="navHome">Home</button>
+        <button class="nav-link" data-nav="frames" data-i18n="navFrames">Explore Frames</button>
+        <button class="nav-link" data-nav="booth" data-i18n="navBooth">Photobooth</button>
+        <button class="nav-link" data-nav="editor" id="nav-editor-btn" data-i18n="navEditor">Photo Editor</button>
+        <button class="nav-link" id="music-toggle-btn">🎵 Music</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="pill-btn" title="Switch Language (ID / EN)" aria-label="Toggle Language">
+          <span class="lang-flag" id="lang-flag">🌐</span>
+          <span id="lang-label">EN</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button class="btn btn-primary btn-sm nav-cta" data-nav="booth" data-i18n="startBoothShort">Start Booth</button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer hidden">
+      <button class="mobile-nav-link" data-nav="home" data-i18n="navHome">Home</button>
+      <button class="mobile-nav-link" data-nav="frames" data-i18n="navFrames">Explore Frames</button>
+      <button class="mobile-nav-link" data-nav="booth" data-i18n="navBooth">Photobooth</button>
+      <button class="mobile-nav-link" data-nav="editor" data-i18n="navEditor">Photo Editor</button>
+      <button class="mobile-nav-link" id="mobile-music-btn">🎵 Music</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <!-- Hero Section -->
+      <div class="container hero-section">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">✨ 97+ Original Creative Frames • No Login Required</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">Capture Your Happy Moments!</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Choose your favorite frame and make every moment unforgettable.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-nav="booth">
+              <span>📸</span>
+              <span data-i18n="startPhotobooth">START PHOTOBOOTH</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" data-nav="frames">
+              <span>🖼️</span>
+              <span data-i18n="exploreFrames">EXPLORE FRAMES</span>
+            </button>
+            <button class="btn btn-pastel btn-lg" id="home-random-frame-btn">
+              <span>🎲</span>
+              <span data-i18n="randomFrame">Surprise Frame</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong id="stat-frame-count">93+</strong>
+              <span data-i18n="statFrames">Creative Frames</span>
+            </div>
+            <div class="stat-pill">
+              <strong>1–4</strong>
+              <span data-i18n="statShots">Strip Layouts</span>
+            </div>
+            <div class="stat-pill">
+              <strong>HD</strong>
+              <span data-i18n="statQuality">PNG &amp; JPG Export</span>
+            </div>
+            <div class="stat-pill">
+              <strong>100%</strong>
+              <span data-i18n="statPrivate">Private &amp; Local</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Frame Showcase -->
+        <div class="hero-visual">
+          <div class="hero-showcase-stage" id="hero-showcase-stage">
+            <!-- Populated dynamically with live rendered Canvas strips -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Strip -->
+      <section class="container home-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="categoriesKicker">Browse by Vibe</span>
+            <h2 class="section-title" data-i18n="categoriesTitle">Explore Frame Categories</h2>
+          </div>
+          <button class="btn btn-ghost" data-nav="frames" data-i18n="viewAll">View All →</button>
+        </div>
+        <div class="category-cards-grid" id="home-category-grid"></div>
+      </section>
+
+      <!-- Popular / Trending Frames -->
+      <section class="container home-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">🔥 <span data-i18n="trendingKicker">Most Loved</span></span>
+            <h2 class="section-title" data-i18n="trendingTitle">Trending Frames</h2>
+          </div>
+          <button class="btn btn-ghost" id="view-trending-btn" data-i18n="seeMore">See More →</button>
+        </div>
+        <div class="frames-grid" id="home-trending-grid"></div>
+      </section>
+
+      <!-- New Arrivals -->
+      <section class="container home-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">✨ <span data-i18n="newKicker">Fresh Drops</span></span>
+            <h2 class="section-title" data-i18n="newTitle">New Arrivals</h2>
+          </div>
+          <button class="btn btn-ghost" id="view-new-btn" data-i18n="seeMore">See More →</button>
+        </div>
+        <div class="frames-grid" id="home-new-grid"></div>
+      </section>
+
+      <!-- Favorites & Recently Used (shown when user has any) -->
+      <section class="container home-section hidden" id="home-personal-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">💖 <span data-i18n="personalKicker">Your Collection</span></span>
+            <h2 class="section-title" data-i18n="personalTitle">Favorites &amp; Recently Used</h2>
+          </div>
+        </div>
+        <div class="frames-grid" id="home-personal-grid"></div>
+      </section>
+
+      <!-- How It Works / Features Banner -->
+      <section class="container home-section">
+        <div class="steps-banner">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-emoji">📷</div>
+            <h3 data-i18n="step1Title">Snap or Upload</h3>
+            <p data-i18n="step1Desc">Use front/rear camera with 3-2-1 countdown or upload 1–4 photos from your gallery.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-emoji">🎨</div>
+            <h3 data-i18n="step2Title">Pick Frame &amp; Style</h3>
+            <p data-i18n="step2Desc">Choose from 93+ playful, anime, K-photobooth, retro &amp; cartoon-inspired frames.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-emoji">✨</div>
+            <h3 data-i18n="step3Title">Customize &amp; Edit</h3>
+            <p data-i18n="step3Desc">Pan, zoom, apply aesthetic filters, add cute stickers &amp; custom name captions.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div class="step-emoji">💾</div>
+            <h3 data-i18n="step4Title">Download HD &amp; Share</h3>
+            <p data-i18n="step4Desc">Save crisp PNG or JPG directly to your device or share instantly with friends!</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: EXPLORE FRAMES ==================== -->
+    <section id="view-frames" class="view">
+      <div class="container">
+        <div class="explorer-header">
+          <div>
+            <span class="section-kicker" data-i18n="explorerKicker">Frame Studio Library</span>
+            <h1 class="section-title" data-i18n="explorerTitle">Explore All Photo Frames</h1>
+            <p class="section-subtitle" data-i18n="explorerSubtitle">
+              Pick any frame to preview it live or start your photobooth session right away.
+            </p>
+          </div>
+          <div class="explorer-top-actions">
+            <button class="btn btn-pastel" id="explorer-random-btn">
+              <span>🎲</span> <span data-i18n="randomFrame">Surprise Frame</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filters Toolbar -->
+        <div class="explorer-toolbar card-glass">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="frame-search-input"
+              placeholder="Search frames (e.g., Cars, Kuromi, Korean, Naruto, Retro...)"
+              data-i18n-placeholder="searchPlaceholder"
+            />
+            <button id="clear-search-btn" class="clear-btn hidden" aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="filter-controls-row">
+            <div class="category-pills" id="explorer-category-pills"></div>
+            <div class="quick-filter-pills">
+              <button class="chip-btn" data-quick-filter="all" data-i18n="filterAll">All</button>
+              <button class="chip-btn" data-quick-filter="trending">🔥 <span data-i18n="filterTrending">Trending</span></button>
+              <button class="chip-btn" data-quick-filter="new">✨ <span data-i18n="filterNew">New</span></button>
+              <button class="chip-btn" data-quick-filter="favorites">💖 <span data-i18n="filterFavorites">Favorites</span></button>
+              <button class="chip-btn" data-quick-filter="recent">🕒 <span data-i18n="filterRecent">Recent</span></button>
+            </div>
+          </div>
+
+          <div class="explorer-meta-bar">
+            <span id="explorer-count-label">Showing 93 frames</span>
+            <div class="layout-preview-switch">
+              <span data-i18n="previewLayout">Preview Layout:</span>
+              <button class="mini-pill active" data-preview-layout="4">4-Strip</button>
+              <button class="mini-pill" data-preview-layout="3">3-Strip</button>
+              <button class="mini-pill" data-preview-layout="2">2-Strip</button>
+              <button class="mini-pill" data-preview-layout="1">1-Shot</button>
+              <button class="mini-pill" data-preview-layout="grid">2x2 Grid</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="frames-grid explorer-grid" id="explorer-frames-grid"></div>
+        <div id="explorer-empty-state" class="empty-state hidden">
+          <div class="empty-emoji">🥺</div>
+          <h3 data-i18n="noFramesFound">No matching frames found</h3>
+          <p data-i18n="tryAnotherSearch">Try clearing filters or searching another keyword.</p>
+          <button class="btn btn-primary" id="reset-filters-btn" data-i18n="resetFilters">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CAMERA PHOTOBOOTH ==================== -->
+    <section id="view-booth" class="view">
+      <div class="container booth-layout">
+        <!-- Left/Main Camera Stage -->
+        <div class="booth-stage-col">
+          <div class="booth-topbar card-glass">
+            <div class="booth-status-group">
+              <span class="live-badge"><span class="live-dot"></span> <span data-i18n="cameraLive">STUDIO READY</span></span>
+              <span class="shot-counter" id="booth-shot-counter">Photo 0 / 4</span>
+            </div>
+
+            <div class="booth-quick-toggles">
+              <button class="tool-toggle active" id="toggle-mirror-btn" title="Mirror Camera">
+                <span>🪞</span> <span data-i18n="mirror">Mirror</span>
+              </button>
+              <button class="tool-toggle" id="toggle-flash-btn" title="Flash On/Off">
+                <span>⚡</span> <span data-i18n="flash">Flash</span>
+              </button>
+              <button class="tool-toggle active" id="toggle-sound-btn" title="Shutter Sound">
+                <span>🔊</span> <span data-i18n="sound">Sound</span>
+              </button>
+              <button class="tool-toggle" id="switch-camera-btn" title="Switch Front / Rear Camera">
+                <span>🔄</span> <span data-i18n="flipCam">Flip Cam</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Camera Viewport -->
+          <div class="camera-viewport-card">
+            <div class="camera-viewport" id="camera-viewport">
+              <video id="camera-video" autoplay playsinline muted class="mirrored"></video>
+              <canvas id="camera-capture-canvas" class="hidden"></canvas>
+
+              <!-- Camera Permission / Fallback Overlay -->
+              <div id="camera-placeholder" class="camera-placeholder">
+                <div class="camera-placeholder-inner">
+                  <h3 id="camera-status-title" data-i18n="camStarting">Starting your camera...</h3>
+                  <p id="camera-status-desc" data-i18n="camAllowHint">Please allow camera access, or upload photos from your gallery anytime!</p>
+                  <div class="camera-placeholder-actions">
+                    <button class="btn btn-primary" id="retry-camera-btn">📷 <span data-i18n="enableCamera">Enable Camera</span></button>
+                    <label class="btn btn-secondary upload-label">
+                      <span>📁</span> <span data-i18n="uploadGallery">Upload from Gallery</span>
+                      <input type="file" id="gallery-upload-input" accept="image/*" multiple hidden />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Countdown Overlay -->
+              <div id="countdown-overlay" class="countdown-overlay hidden">
+                <div class="countdown-ring">
+                  <span id="countdown-number">3</span>
+                </div>
+                <p id="countdown-caption" data-i18n="smilePrompt">Strike a pose! ✨</p>
+              </div>
+
+              <!-- Active Camera Filter Preview Hint -->
+              <div class="camera-overlay-frame-badge" id="booth-active-frame-pill">
+                <span id="booth-frame-emoji">✨</span>
+                <span id="booth-frame-name">Korean Photobooth Classic</span>
+              </div>
+
+              <!-- Flipbook Recording Pill -->
+              <div class="recording-pill hidden" id="flipbook-recording-pill">
+                <span class="live-dot"></span>
+                <span data-i18n="recordingFlipbook">Recording Flipbook...</span>
+              </div>
+            </div>
+
+            <!-- Camera Action Controls -->
+            <div class="camera-controls-bar">
+              <div class="camera-device-select-wrap">
+                <select id="camera-device-select" class="select-pill" aria-label="Select Camera Device"></select>
+              </div>
+
+              <div class="shutter-group">
+                <button id="take-photo-btn" class="shutter-btn" title="Take Photo (Spacebar)">
+                  <span class="shutter-inner">📸</span>
+                </button>
+                <button id="auto-session-btn" class="btn btn-pastel btn-sm" title="Auto-capture remaining photos">
+                  <span>✨</span> <span data-i18n="autoCaptureAll">Auto Burst</span>
+                </button>
+              </div>
+
+              <div class="upload-retake-group">
+                <label class="btn btn-secondary btn-sm upload-label">
+                  <span>🖼️</span> <span data-i18n="uploadPhotos">Gallery</span>
+                  <input type="file" id="gallery-upload-bar" accept="image/*" multiple hidden />
+                </label>
+                <button id="retake-all-btn" class="btn btn-ghost btn-sm hidden">
+                  <span>🔁</span> <span data-i18n="retakeAll">Retake All</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Settings Bar (Photo Count & Layout) -->
+          <div class="booth-settings-card card-glass">
+            <div class="setting-block full-width">
+              <label data-i18n="layoutPickerLabel">📐 PILIH TATA LETAK (9 OPSI)</label>
+              <div class="layout-picker-grid" id="layout-picker-grid">
+                <!-- Strip Layouts -->
+                <button class="layout-option" data-layout="strip" data-shots="4" data-layout-name="Strip 1+4">
+                  <div class="layout-preview">
+                    <div class="layout-slots">
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Strip 1+4</span>
+                  <span class="layout-type">STRIP</span>
+                </button>
+
+                <button class="layout-option" data-layout="strip-3cut" data-shots="3" data-layout-name="Strip 3-Cut">
+                  <div class="layout-preview">
+                    <div class="layout-slots">
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Strip 3-Cut</span>
+                  <span class="layout-type">STRIP</span>
+                </button>
+
+                <button class="layout-option active" data-layout="grid" data-shots="4" data-layout-name="Grid 2×2">
+                  <div class="layout-preview">
+                    <div class="layout-slots grid-2x2">
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Grid 2×2</span>
+                  <span class="layout-type">GRID</span>
+                </button>
+
+                <!-- Grid Layouts -->
+                <button class="layout-option" data-layout="purikura" data-shots="4" data-layout-name="Purikura 4-Cut">
+                  <div class="layout-preview">
+                    <div class="layout-slots purikura">
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Purikura 4-Cut</span>
+                  <span class="layout-type">GRID</span>
+                </button>
+
+                <button class="layout-option" data-layout="scrapbook" data-shots="4" data-layout-name="Scrapbook Washi">
+                  <div class="layout-preview">
+                    <div class="layout-slots scrapbook">
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Scrapbook Washi</span>
+                  <span class="layout-type">GRID</span>
+                </button>
+
+                <button class="layout-option" data-layout="y2k-checker" data-shots="3" data-layout-name="Y2K Checker">
+                  <div class="layout-preview">
+                    <div class="layout-slots y2k">
+                      <div class="slot-mini large"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Y2K Checker</span>
+                  <span class="layout-type">STRIP</span>
+                </button>
+
+                <!-- Magazine Layouts -->
+                <button class="layout-option" data-layout="spotlight" data-shots="2" data-layout-name="Spotlight">
+                  <div class="layout-preview">
+                    <div class="layout-slots spotlight">
+                      <div class="slot-mini large"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Spotlight</span>
+                  <span class="layout-type">GRID</span>
+                </button>
+
+                <button class="layout-option" data-layout="editorial" data-shots="3" data-layout-name="Editorial Vogue">
+                  <div class="layout-preview">
+                    <div class="layout-slots editorial">
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini large"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Editorial Vogue</span>
+                  <span class="layout-type">GRID</span>
+                </button>
+
+                <button class="layout-option featured" data-layout="newspaper" data-shots="4" data-layout-name="Newspaper">
+                  <div class="layout-preview">
+                    <div class="layout-slots newspaper">
+                      <div class="slot-mini large"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                      <div class="slot-mini"></div>
+                    </div>
+                  </div>
+                  <span class="layout-name">Newspaper</span>
+                  <span class="layout-type">GRID</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="legacy-settings-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+              <div class="setting-block">
+                <label data-i18n="countdownLabel">Timer:</label>
+                <div class="segmented-control" id="timer-selector">
+                  <button class="seg-btn active" data-timer="3">3s</button>
+                  <button class="seg-btn" data-timer="5">5s</button>
+                  <button class="seg-btn" data-timer="0" data-i18n="timerInstant">Instant</button>
+                </div>
+              </div>
+
+              <div class="setting-block">
+                <label data-i18n="captureModeLabel">Capture Mode:</label>
+                <div class="segmented-control" id="capture-mode-selector">
+                  <button class="seg-btn active" data-capture-mode="photo" data-i18n="modePhoto">📸 Photo</button>
+                  <button class="seg-btn" data-capture-mode="flipbook" data-i18n="modeFlipbook">🎬 Flipbook</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Captured Slots + LDR Room + Live Strip Preview + Quick Frame Picker -->
+        <aside class="booth-sidebar">
+          <div class="card-glass sidebar-card ldr-card">
+            <div class="sidebar-card-header">
+              <h3>💞 <span data-i18n="ldrTitle">LDR Together Mode</span></h3>
+              <span class="val-badge" id="ldr-status-badge" data-i18n="ldrSolo">Solo</span>
+            </div>
+            <div id="ldr-lobby-panel">
+              <p class="hint-text ldr-desc" data-i18n="ldrDesc">Take synchronized photobooth strips with your partner/friends from anywhere!</p>
+              <div class="ldr-lobby-actions">
+                <button class="btn btn-pastel btn-sm" id="ldr-create-btn">✨ <span data-i18n="ldrCreate">Create Room</span></button>
+                <div class="ldr-join-row">
+                  <input type="text" id="ldr-code-input" maxlength="8" placeholder="Room code..." data-i18n-placeholder="ldrCodePlaceholder" />
+                  <button class="btn btn-secondary btn-sm" id="ldr-join-btn" data-i18n="ldrJoin">Join</button>
+                </div>
+              </div>
+            </div>
+            <div id="ldr-active-panel" class="hidden">
+              <div class="ldr-room-meta">
+                <span>Room: <strong id="ldr-room-code-display">------</strong></span>
+                <span id="ldr-members-count">👥 1 online</span>
+              </div>
+              <div class="ldr-room-btns">
+                <button class="btn btn-primary btn-sm" id="ldr-sync-shoot-btn">📸 <span data-i18n="ldrSyncShoot">Sync Shoot Together</span></button>
+                <button class="btn btn-secondary btn-sm" id="ldr-copy-link-btn">🔗 <span data-i18n="ldrCopyLink">Copy Link</span></button>
+                <button class="btn btn-ghost btn-xs" id="ldr-leave-btn" data-i18n="ldrLeave">Leave</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-glass sidebar-card">
+            <div class="sidebar-card-header">
+              <h3 data-i18n="capturedPhotos">Captured Photos</h3>
+              <span class="hint-text" data-i18n="clickSlotRetake">Click slot to retake / upload</span>
+            </div>
+            <div class="captured-slots-grid" id="captured-slots-grid"></div>
+            <input type="file" id="single-slot-upload" accept="image/*" hidden />
+
+            <div class="booth-proceed-wrap" style="display:flex; flex-direction:column; gap:8px;">
+              <button id="go-to-editor-btn" class="btn btn-primary btn-block btn-lg" disabled>
+                <span>🎨</span> <span data-i18n="customizeFrame">Customize in Editor →</span>
+              </button>
+              <button id="booth-direct-result-btn" class="btn btn-pastel btn-block" disabled>
+                <span>⬇️</span> <span data-i18n="directDownload">Preview &amp; Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Frame Preview & Quick Switcher -->
+          <div class="card-glass sidebar-card">
+            <div class="sidebar-card-header">
+              <h3 data-i18n="selectedFrame">Selected Frame</h3>
+              <button class="btn btn-ghost btn-xs" id="booth-random-frame-btn">🎲 <span data-i18n="randomShort">Random</span></button>
+            </div>
+            <div class="booth-mini-preview-wrap">
+              <canvas id="booth-live-preview-canvas"></canvas>
+            </div>
+            <div class="booth-quick-frames" id="booth-quick-frames"></div>
+            <button class="btn btn-secondary btn-block btn-sm" data-nav="frames" data-i18n="browseAllFrames">
+              Browse All 97+ Frames
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PHOTO EDITOR ==================== -->
+    <section id="view-editor" class="view">
+      <div class="container editor-layout">
+        <!-- Left: Live Interactive Canvas Stage -->
+        <div class="editor-stage-col">
+          <div class="editor-stage-bar card-glass">
+            <div class="editor-stage-info">
+              <button class="btn btn-ghost btn-sm" data-nav="booth">← <span data-i18n="backToBooth">Retake / Booth</span></button>
+              <span class="editor-tip" id="editor-drag-tip" data-i18n="editorDragTip">💡 Drag inside any photo to reposition, or drag stickers &amp; text!</span>
+            </div>
+            <div class="editor-stage-actions">
+              <button class="btn btn-pastel btn-sm" id="editor-random-frame-btn">🎲 <span data-i18n="randomFrame">Surprise Frame</span></button>
+              <button class="btn btn-primary" id="finish-to-result-btn">
+                <span>✨</span> <span data-i18n="finishExport">Preview &amp; Download →</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-canvas-container card-glass">
+            <canvas id="editor-preview-canvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Right: Rich Tabbed Editing Controls -->
+        <aside class="editor-controls-col card-glass">
+          <div class="editor-tabs" role="tablist">
+            <button class="editor-tab active" data-editor-tab="frames">🖼️ <span data-i18n="tabFrames">Frames</span></button>
+            <button class="editor-tab" data-editor-tab="adjust">🎚️ <span data-i18n="tabAdjust">Photo &amp; Filter</span></button>
+            <!-- <button class="editor-tab" data-editor-tab="stickers">🌟 <span data-i18n="tabStickers">Stickers</span></button> -->
+            <button class="editor-tab" data-editor-tab="text">✏️ <span data-i18n="tabText">Text &amp; BG</span></button>
+          </div>
+
+          <!-- TAB 1: FRAMES -->
+          <div class="editor-tab-panel active" id="tab-panel-frames">
+            <div class="editor-search-row">
+              <input type="search" id="editor-frame-search" placeholder="Search 93+ frames..." data-i18n-placeholder="searchShort" />
+              <select id="editor-category-select" class="select-pill" aria-label="Filter category"></select>
+            </div>
+            <div class="editor-frames-list" id="editor-frames-list"></div>
+          </div>
+
+          <!-- TAB 2: PHOTO POSITION, ZOOM, ADJUSTMENTS & FILTERS -->
+          <div class="editor-tab-panel" id="tab-panel-adjust">
+            <div class="control-group">
+              <div class="control-header">
+                <label data-i18n="selectPhotoSlot">Active Photo Slot</label>
+                <button class="btn btn-ghost btn-xs" id="reset-photo-transform-btn" data-i18n="resetPos">Reset Position</button>
+              </div>
+              <div class="slot-pills" id="editor-slot-pills"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="zoom-slider" data-i18n="photoZoom">Photo Size / Zoom</label>
+                <span class="val-badge" id="zoom-val">100%</span>
+              </div>
+              <input type="range" id="zoom-slider" min="80" max="220" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label data-i18n="photoNudge">Fine Position (or drag on canvas)</label>
+              </div>
+              <div class="nudge-pad">
+                <button class="nudge-btn" data-nudge="left">⬅️</button>
+                <button class="nudge-btn" data-nudge="up">⬆️</button>
+                <button class="nudge-btn" data-nudge="down">⬇️</button>
+                <button class="nudge-btn" data-nudge="right">➡️</button>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="control-group">
+              <div class="control-header">
+                <label data-i18n="filterPresets">Color Filters</label>
+              </div>
+              <div class="filter-presets-grid" id="filter-presets-grid"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="brightness-slider" data-i18n="brightness">Brightness</label>
+                <span class="val-badge" id="brightness-val">100%</span>
+              </div>
+              <input type="range" id="brightness-slider" min="60" max="150" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="contrast-slider" data-i18n="contrast">Contrast</label>
+                <span class="val-badge" id="contrast-val">100%</span>
+              </div>
+              <input type="range" id="contrast-slider" min="60" max="150" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="saturation-slider" data-i18n="saturation">Saturation</label>
+                <span class="val-badge" id="saturation-val">100%</span>
+              </div>
+              <input type="range" id="saturation-slider" min="0" max="180" value="100" />
+            </div>
+
+            <button class="btn btn-ghost btn-sm btn-block" id="reset-adjustments-btn" data-i18n="resetFiltersAdjust">
+              Reset Filters &amp; Tone
+            </button>
+          </div>
+
+          <!-- TAB 3: STICKERS -->
+          <div class="editor-tab-panel" id="tab-panel-stickers">
+            <p class="panel-hint" data-i18n="stickerHint">Click a sticker to add it, then drag it anywhere on your photobooth strip!</p>
+            <div class="stickers-palette" id="stickers-palette"></div>
+
+            <div id="active-sticker-controls" class="active-item-controls hidden">
+              <h4 data-i18n="selectedSticker">Selected Sticker</h4>
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sticker-size-slider" data-i18n="stickerSize">Size</label>
+                  <span class="val-badge" id="sticker-size-val">100%</span>
+                </div>
+                <input type="range" id="sticker-size-slider" min="40" max="220" value="100" />
+              </div>
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="sticker-rot-slider" data-i18n="stickerRotate">Rotation</label>
+                  <span class="val-badge" id="sticker-rot-val">0°</span>
+                </div>
+                <input type="range" id="sticker-rot-slider" min="-45" max="45" value="0" />
+              </div>
+              <button class="btn btn-danger btn-sm btn-block" id="delete-sticker-btn">🗑️ <span data-i18n="removeSticker">Remove Sticker</span></button>
+            </div>
+            <button class="btn btn-ghost btn-sm btn-block" id="clear-stickers-btn" data-i18n="clearAllStickers">Clear All Stickers</button>
+          </div>
+
+          <!-- TAB 4: TEXT, NAME & BACKGROUND -->
+          <div class="editor-tab-panel" id="tab-panel-text">
+            <div class="control-group">
+              <label for="custom-text-input" data-i18n="customNameLabel">Add Name / Caption</label>
+              <div class="text-add-row">
+                <input type="text" id="custom-text-input" maxlength="40" placeholder="e.g., Sarah &amp; Mia ♡" data-i18n-placeholder="textPlaceholder" />
+                <button class="btn btn-primary btn-sm" id="add-text-btn" data-i18n="addTextBtn">Add</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="footer-caption-input" data-i18n="frameFooterCaption">Frame Bottom Caption</label>
+              <input type="text" id="footer-caption-input" maxlength="36" placeholder="FUNFRAME STUDIO • 2026" />
+            </div>
+
+            <div class="control-group">
+              <label data-i18n="textFontStyle">Font Style</label>
+              <div class="font-style-pills" id="font-style-pills">
+                <button class="mini-pill active" data-font="Fredoka">Playful</button>
+                <button class="mini-pill" data-font="Playfair Display">Editorial</button>
+                <button class="mini-pill" data-font="Caveat">Handwritten</button>
+                <button class="mini-pill" data-font="Space Mono">Retro Mono</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label data-i18n="textColorLabel">Text Color</label>
+              <div class="color-swatches" id="text-color-swatches"></div>
+            </div>
+
+            <div id="active-text-controls" class="active-item-controls hidden">
+              <div class="control-header">
+                <span data-i18n="selectedTextLabel">Selected Floating Text</span>
+                <button class="btn btn-danger btn-xs" id="delete-text-btn">✕ <span data-i18n="delete">Delete</span></button>
+              </div>
+              <div class="control-group">
+                <label for="text-size-slider" data-i18n="textSize">Text Size</label>
+                <input type="range" id="text-size-slider" min="20" max="88" value="42" />
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="control-group">
+              <label data-i18n="frameBgLabel">Background Style</label>
+              <div class="bg-swatches" id="bg-swatches"></div>
+              <div class="custom-color-row">
+                <label for="custom-bg-color" data-i18n="customColor">Custom Color:</label>
+                <input type="color" id="custom-bg-color" value="#ffd6e8" />
+              </div>
+            </div>
+
+            <div class="control-group toggle-row">
+              <label for="date-stamp-toggle" data-i18n="showDateStamp">Show Date Stamp</label>
+              <input type="checkbox" id="date-stamp-toggle" checked />
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: FINAL RESULT & DOWNLOAD ==================== -->
+    <section id="view-result" class="view">
+      <div class="container result-layout">
+        <div class="result-preview-card card-glass">
+          <div class="result-confetti" aria-hidden="true">🎉 ✨ 📸 💖</div>
+          <canvas id="result-final-canvas"></canvas>
+        </div>
+
+        <div class="result-actions-card card-glass">
+          <span class="section-kicker" data-i18n="resultReadyKicker">Ready to Keep!</span>
+          <h1 class="result-title" data-i18n="resultTitle">Your Photobooth Strip Looks Amazing!</h1>
+          <p class="result-subtitle" data-i18n="resultSubtitle">
+            High-resolution render with your chosen frame, filters, stickers, and layout.
+          </p>
+
+          <div class="result-info-badges">
+            <span class="info-pill" id="result-frame-badge">Frame: Korean Classic</span>
+            <span class="info-pill" id="result-res-badge">1200 × 1800 px</span>
+          </div>
+
+          <div class="download-box">
+            <h3 data-i18n="downloadTitle">DOWNLOAD PHOTO</h3>
+            <div class="download-btns-row">
+              <button class="btn btn-primary btn-lg" id="download-png-btn">
+                <span>⬇️</span>
+                <span>PNG (Lossless HD)</span>
+              </button>
+              <button class="btn btn-secondary btn-lg" id="download-jpg-btn">
+                <span>⬇️</span>
+                <span>JPG (High Quality)</span>
+              </button>
+            </div>
+            <button class="btn btn-pastel btn-block hidden" id="download-flipbook-btn" style="margin-top: 10px;">
+              <span>🎬</span> <span data-i18n="downloadFlipbookBtn">Download Flipbook Video (.WEBM)</span>
+            </button>
+          </div>
+
+          <div class="result-secondary-actions">
+            <button class="btn btn-pastel btn-block" id="share-photo-btn">
+              <span>📤</span> <span data-i18n="shareBtn">SHARE PHOTO</span>
+            </button>
+            <div class="result-two-col">
+              <button class="btn btn-ghost btn-block" id="result-change-frame-btn">
+                <span>🖼️</span> <span data-i18n="changeFrameBtn">CHANGE FRAME</span>
+              </button>
+              <button class="btn btn-ghost btn-block" id="result-retake-btn">
+                <span>📸</span> <span data-i18n="retakeBtn">RETAKE</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="privacy-note" data-i18n="privacyNote">
+            🔒 Privacy-first: Your photos are processed 100% locally on your device and are only saved when you click Download.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ADMIN FRAME MANAGER ==================== -->
+    <section id="view-admin" class="view admin-view">
+      <div class="container">
+        <div class="admin-header">
+          <div>
+            <div class="admin-badge">🔧 Admin Panel</div>
+            <h1 class="section-title">Frame Manager</h1>
+            <p class="section-subtitle">Tambah, edit, atau nonaktifkan bingkai sesuai kebutuhan Anda</p>
+          </div>
+        </div>
+
+        <div class="admin-stats-row">
+          <div class="admin-stat-card">
+            <strong id="admin-total-frames">93</strong>
+            <span>Total Frames</span>
+          </div>
+          <div class="admin-stat-card">
+            <strong id="admin-custom-frames">0</strong>
+            <span>Custom Frames</span>
+          </div>
+          <div class="admin-stat-card">
+            <strong id="admin-active-frames">93</strong>
+            <span>Active Frames</span>
+          </div>
+        </div>
+
+        <!-- Add Frame Form -->
+        <div class="admin-add-section">
+          <div class="admin-form-card card-glass">
+            <h2>➕ Tambah Bingkai Baru</h2>
+            <form id="admin-add-form">
+              <div class="admin-form-grid">
+                <div class="form-field">
+                  <label for="admin-frame-id">Frame ID *</label>
+                  <input type="text" id="admin-frame-id" required placeholder="e.g., my-custom-frame" />
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-name">Frame Name *</label>
+                  <input type="text" id="admin-frame-name" required placeholder="e.g., My Awesome Frame" />
+                </div>
+                <div class="form-field full-width">
+                  <label for="admin-frame-inspired">Subtitle / Inspired *</label>
+                  <input type="text" id="admin-frame-inspired" required placeholder="e.g., Kawaii Vibe" />
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-category">Category *</label>
+                  <select id="admin-frame-category" required>
+                    <option value="aesthetic">🌸 Aesthetic</option>
+                    <option value="animation">🎬 Animation</option>
+                    <option value="anime">⚡ Anime</option>
+                    <option value="cartoon">🧸 Cartoon</option>
+                    <option value="friendship">🎉 Friendship</option>
+                    <option value="gaming">🎮 Gaming</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-emoji">Emoji Icon *</label>
+                  <input type="text" id="admin-frame-emoji" required placeholder="🎨" maxlength="4" />
+                </div>
+                <div class="form-field full-width">
+                  <label for="admin-frame-tags">Search Tags (comma separated)</label>
+                  <input type="text" id="admin-frame-tags" placeholder="cute, pink, kawaii, heart" />
+                </div>
+                <div class="form-field">
+                  <label>Background Gradient Color 1 *</label>
+                  <input type="color" id="admin-frame-bg1" value="#FFB3D9" required />
+                </div>
+                <div class="form-field">
+                  <label>Background Gradient Color 2 *</label>
+                  <input type="color" id="admin-frame-bg2" value="#C9A8FF" required />
+                </div>
+                <div class="form-field">
+                  <label>Accent Color *</label>
+                  <input type="color" id="admin-frame-accent" value="#FF6BA8" required />
+                </div>
+                <div class="form-field">
+                  <label>Secondary Color *</label>
+                  <input type="color" id="admin-frame-secondary" value="#FFFFFF" required />
+                </div>
+                <div class="form-field">
+                  <label>Text Color *</label>
+                  <input type="color" id="admin-frame-textcolor" value="#1A1612" required />
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-font">Font Style *</label>
+                  <select id="admin-frame-font" required>
+                    <option value="Fredoka">Fredoka (Playful)</option>
+                    <option value="Playfair Display">Playfair Display (Elegant)</option>
+                    <option value="Caveat">Caveat (Handwritten)</option>
+                    <option value="Space Mono">Space Mono (Retro)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-header">Header Text</label>
+                  <input type="text" id="admin-frame-header" placeholder="BEST MEMORIES" />
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-footer">Footer Text</label>
+                  <input type="text" id="admin-frame-footer" placeholder="FUNFRAME STUDIO" />
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-pattern">Border Pattern</label>
+                  <select id="admin-frame-pattern">
+                    <option value="solid">Solid Color</option>
+                    <option value="polka-dots">Polka Dots</option>
+                    <option value="stripes">Stripes</option>
+                    <option value="hearts">Hearts</option>
+                    <option value="stars">Stars</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="admin-frame-borderstyle">Border Style</label>
+                  <input type="text" id="admin-frame-borderstyle" placeholder="rounded, dashed, etc" value="rounded" />
+                </div>
+              </div>
+
+              <div class="admin-form-preview">
+                <label><strong>Live Preview:</strong></label>
+                <canvas id="admin-preview-canvas"></canvas>
+                <small style="color: var(--text-muted); margin-top:4px;">Preview akan muncul setelah ID & Name diisi</small>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="button" class="btn btn-ghost" id="admin-reset-form-btn">Reset Form</button>
+                <button type="submit" class="btn btn-primary">➕ Tambah Frame</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Frames List/Grid -->
+        <div class="admin-frames-section">
+          <div class="admin-section-header">
+            <h2 class="section-title">📦 Semua Frame (Built-in + Custom)</h2>
+            <div class="admin-filter-bar">
+              <div class="admin-search-box">
+                <span class="admin-search-icon">🔍</span>
+                <input type="search" id="admin-search-frames" placeholder="Cari frame..." />
+              </div>
+              <select id="admin-filter-category" class="select-pill">
+                <option value="all">Semua Kategori</option>
+                <option value="custom">Custom Saya</option>
+                <option value="animation">Animation</option>
+                <option value="anime">Anime</option>
+                <option value="cartoon">Cartoon</option>
+                <option value="aesthetic">Aesthetic</option>
+                <option value="friendship">Friendship</option>
+                <option value="gaming">Gaming</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-frames-grid" id="admin-frames-grid">
+            <!-- Dynamically rendered by admin.js -->
+          </div>
+
+          <div id="admin-empty-frames" class="admin-empty-state hidden">
+            <div class="admin-empty-icon">🔍</div>
+            <p>Tidak ada frame yang cocok dengan filter Anda</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Edit Modal -->
+  <div id="admin-edit-modal" class="admin-modal hidden">
+    <div class="admin-modal-backdrop"></div>
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <h3>✏️ Edit Frame</h3>
+        <button class="icon-btn" id="admin-close-edit-modal">✕</button>
+      </div>
+      <form id="admin-edit-form">
+        <input type="hidden" id="edit-frame-id" />
+        <div class="admin-form-grid">
+          <div class="form-field">
+            <label>Frame Name *</label>
+            <input type="text" id="edit-frame-name" required />
+          </div>
+          <div class="form-field">
+            <label>Subtitle *</label>
+            <input type="text" id="edit-frame-inspired" required />
+          </div>
+          <div class="form-field">
+            <label>Category *</label>
+            <select id="edit-frame-category" required>
+              <option value="aesthetic">Aesthetic</option>
+              <option value="animation">Animation</option>
+              <option value="anime">Anime</option>
+              <option value="cartoon">Cartoon</option>
+              <option value="friendship">Friendship</option>
+              <option value="gaming">Gaming</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Emoji *</label>
+            <input type="text" id="edit-frame-emoji" required maxlength="4" />
+          </div>
+          <div class="form-field full-width">
+            <label>Tags</label>
+            <input type="text" id="edit-frame-tags" />
+          </div>
+          <div class="form-field">
+            <label>BG Color 1</label>
+            <input type="color" id="edit-frame-bg1" />
+          </div>
+          <div class="form-field">
+            <label>BG Color 2</label>
+            <input type="color" id="edit-frame-bg2" />
+          </div>
+          <div class="form-field">
+            <label>Accent</label>
+            <input type="color" id="edit-frame-accent" />
+          </div>
+          <div class="form-field">
+            <label>Secondary</label>
+            <input type="color" id="edit-frame-secondary" />
+          </div>
+          <div class="form-field">
+            <label>Text Color</label>
+            <input type="color" id="edit-frame-textcolor" />
+          </div>
+          <div class="form-field">
+            <label>Font</label>
+            <select id="edit-frame-font">
+              <option value="Fredoka">Fredoka</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Caveat">Caveat</option>
+              <option value="Space Mono">Space Mono</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Header Text</label>
+            <input type="text" id="edit-frame-header" />
+          </div>
+          <div class="form-field">
+            <label>Footer Text</label>
+            <input type="text" id="edit-frame-footer" />
+          </div>
+        </div>
+        <div class="admin-form-actions">
+          <button type="button" class="btn btn-ghost" id="admin-cancel-edit-btn">Batal</button>
+          <button type="submit" class="btn btn-primary">💾 Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Share Fallback Modal -->
+  <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-backdrop" id="share-modal-backdrop"></div>
+    <div class="modal-card card-glass">
+      <div class="modal-header">
+        <h3 id="share-modal-title" data-i18n="shareModalTitle">Share Your FunFrame!</h3>
+        <button class="icon-btn" id="close-share-modal" aria-label="Close">✕</button>
+      </div>
+      <p data-i18n="shareModalDesc">Copy the image directly to your clipboard or download it to share on Instagram, TikTok, or WhatsApp!</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-block" id="copy-image-btn">📋 <span data-i18n="copyClipboard">Copy Image to Clipboard</span></button>
+        <button class="btn btn-secondary btn-block" id="modal-download-png-btn">⬇️ <span data-i18n="downloadPng">Download PNG</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>FUNFRAME STUDIO</strong> — <span data-i18n="tagline">Your Moment, Your Frame!</span>
+      </div>
+      <div class="footer-note" data-i18n="footerNote">
+        97+ Original Inspired Frames • Local Browser Processing • Works on Mobile, Tablet &amp; Desktop
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular App Scripts (defer preserves order & works over both HTTP and file://) -->
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/illustrations.js"></script>
+  <script defer src="js/frames-data.js"></script>
+  <script defer src="js/frame-renderer.js"></script>
+  <script defer src="js/camera.js"></script>
+  <script defer src="js/ldr.js"></script>
+  <script defer src="js/editor.js"></script>
+  <script defer src="js/admin.js"></script>
+  <script defer src="js/music-player.js"></script>
+  <script defer src="js/app.js"></script>
+
+</body>
+</html>
